@@ -1,7 +1,5 @@
 # Agent Evaluation Workbench · Agent 与 LLM 系统评测中台
 
-<!-- Temporary repository activity marker; removed by the following revert. -->
-
 ## 项目简介
 
 > **Agent 对企业而言是负资产，数据集、评测集是正资产。**
