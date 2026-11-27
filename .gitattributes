@@ -3,3 +3,6 @@
 *.py text eol=lf
 *.json text eol=lf
 *.png binary
+
+# The frozen manifest hashes the original rubric bytes.
+evals/workbench_v1/rubric.md -text whitespace=trailing-space,space-before-tab,cr-at-eol

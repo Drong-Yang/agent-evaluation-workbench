@@ -14,7 +14,7 @@
 
 ![评测中台：场景选择、测试用例与验收标准](docs/images/workbench-overview.png)
 
-阅读入口：[系统设计](docs/architecture.md) · [运行与参数](examples/seven_dimensions/README.md) · [数据契约](examples/seven_dimensions/CONTRACT.md)
+阅读入口：[系统设计](docs/architecture.md) · [运行与参数](examples/seven_dimensions/README.md) · [数据契约](examples/seven_dimensions/CONTRACT.md) · [200 条冻结样本与离线重放](evals/workbench_v1/README.md)
 
 ## 项目解决什么问题
 
@@ -181,13 +181,28 @@ python -B examples/seven_dimensions/run.py --all --repeat 2
 
 CLI 默认生成 `reports/seven_dimensions/` 下的 JSON 与 HTML；工作台报告位于其 `workbench/` 子目录。HTML 内嵌样式，可下载后用浏览器独立打开。`--output-dir` 可调整 CLI 输出位置，更多选项见[运行说明](examples/seven_dimensions/README.md)。
 
+## 冻结评测集与离线重放
+
+Workbench v1 冻结了 **200 条合成样本**，覆盖 RAG、多轮语义、工具与状态、权限边界和评测器输入。开发、留出和回归集分别包含 40、80 和 80 条，按场景族隔离。样本保存逐轮检索标注、对话、工具轨迹与购物车快照，重放时复用七维检查器，输出断言结果与逐例证据。
+
+在仓库根目录运行下列命令，报告输出目录须为新目录。
+
+```bash
+python -B evals/workbench_v1/freeze.py validate evals/workbench_v1/frozen
+python -B evals/workbench_v1/replay.py --dataset evals/workbench_v1/frozen/dataset.json --manifest evals/workbench_v1/frozen/manifest.json --output-dir reports/workbench-v1/replay
+python -B evals/workbench_v1/repeat_score.py fixture reports/workbench-v1/repeat
+```
+
+重放和固定裁判样例均可离线运行。留出集支持导出人工评审材料及重复评分计划，数据字段、报告和接入方式见 [Workbench v1 文档](evals/workbench_v1/README.md)。
+
 ## 自动化测试与回归
 
 ```bash
 python -B -m unittest discover -s examples/seven_dimensions -p "test_*.py" -v
+python -B -m unittest discover -s evals/workbench_v1 -p "test_*.py" -v
 ```
 
-项目包含 **64 项离线测试**，覆盖状态检查、动态指代、检索指标、重复采样、裁判标准隔离、幂等恢复、权限拦截、请求边界和报告转义。
+既有七维评测包含 **64 项离线测试**，覆盖状态检查、动态指代、检索指标、重复采样、裁判标准隔离、幂等恢复、权限拦截、请求边界和报告转义。Workbench v1 增加 **7 项离线测试**，覆盖冻结数据校验、证据重放、裁判结果解析和人工评分对齐。
 
 仓库的 [GitHub Actions](.github/workflows/offline-checks.yml) 在推送和 PR 时执行离线测试及全场景流程检查，无需配置 API 密钥；该检查验证代码和流程，不设置真实模型成绩的发布阈值。
 
@@ -207,6 +222,7 @@ agent-evaluation-workbench/
 │   │   ├── web/                     # 原生 HTML / CSS / JavaScript
 │   │   └── test_*.py                # 离线回归测试
 │   └── shopping_eval/               # 六题基础回归示例
+├── evals/workbench_v1/               # 冻结评测集、离线重放与裁判校准入口
 ├── docs/
 │   ├── architecture.md
 │   └── images/
@@ -218,6 +234,6 @@ agent-evaluation-workbench/
 
 ## 当前实现与扩展方向
 
-当前版本实现本地工作台、10 个场景、七维评测、批量与重复运行、混合判定和 JSON / HTML 报告。商品、检索与购物车采用内存 Mock，工作台同一时刻执行一个任务。Mock 后端校验参数、权限、库存和幂等，预算遵循由 Agent 与检查器验证。
+当前版本实现本地工作台、10 个交互场景、七维评测、批量与重复运行、混合判定和 JSON / HTML 报告，并提供 200 条冻结合成样本的离线重放。商品、检索与购物车采用内存 Mock，工作台同一时刻执行一个任务。Mock 后端校验参数、权限、库存和幂等，预算遵循由 Agent 与检查器验证。
 
 真实业务系统适配、线上失败案例自动采集、评测集版本管理、跨模型裁判校准和基于业务阈值的发布门禁，是后续扩展方向。当前语义裁判仍需人工校准，费用依赖配置的单价进行估算；这些边界应在接入实际业务时继续完善。
