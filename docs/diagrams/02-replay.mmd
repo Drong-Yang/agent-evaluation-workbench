@@ -1,0 +1,18 @@
+flowchart TB
+    A["交互评测 · 10 个场景"]:::plan --> B["重置商品、库存与购物车"]:::work
+    B --> C["模型或固定响应 · 工具执行"]:::work
+    C --> D["对话、检索、调用轨迹和状态快照"]:::data
+    D --> E["代码断言 · 工具参数与状态"]:::work
+    D --> F["可选 LLM 裁判 · 语义与证据"]:::human
+    E --> G["七维结果 · JSON 与 HTML"]:::plan
+    F --> G
+    H["冻结回放 · 200 条合成样本"]:::plan --> I["读取既有轨迹与快照"]:::data
+    I --> J["复用七维检查器 · 不调用模型"]:::work
+    J --> K["对照 679 项预期断言"]:::gate
+    K --> L["分集统计 · 保留逐条差异"]:::plan
+    classDef plan fill:#18364B,stroke:#18364B,color:#FFFFFF,stroke-width:1.6px
+    classDef work fill:#E6F5EE,stroke:#31906F,color:#124832,stroke-width:1.4px
+    classDef data fill:#EAF2FC,stroke:#5B84BB,color:#1D4369,stroke-width:1.4px
+    classDef gate fill:#FFF4DC,stroke:#C78C2F,color:#714A12,stroke-width:1.4px
+    classDef human fill:#F2ECFC,stroke:#8667BA,color:#523785,stroke-width:1.4px
+    linkStyle default stroke:#688499,stroke-width:1.5px

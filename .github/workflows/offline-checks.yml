@@ -20,5 +20,10 @@ jobs:
           python-version: '3.10'
       - name: Run offline regression tests
         run: python -B -m unittest discover -s examples/seven_dimensions -p "test_*.py" -v
+      - name: Run frozen replay tests and validate the dataset
+        run: |
+          python -B -m unittest discover -s evals/workbench_v1 -p "test_*.py" -v
+          python -B evals/workbench_v1/freeze.py validate evals/workbench_v1/frozen
+          python -B evals/workbench_v1/replay.py --dataset evals/workbench_v1/frozen/dataset.json --manifest evals/workbench_v1/frozen/manifest.json --output-dir reports/workbench-v1/ci
       - name: Exercise all scenarios without API calls
         run: python -B examples/seven_dimensions/run.py --offline --all --repeat 2
