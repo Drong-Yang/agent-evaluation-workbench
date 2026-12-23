@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="642" viewBox="0 0 1160 642" role="img" aria-labelledby="title desc"><title id="title">交互评测与冻结回放，共用一套七维评测器</title><desc id="desc">交互评测通过 Agent 执行器调用模拟业务工具，冻结回放从样本还原记录。七维评测器核对记录和可选的语义裁判结果，分别生成 Agent 评测报告与评测器回归报告。</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1160" height="642" fill="#f2f7fb" rx="20"/>
+<rect x="0" y="0" width="1160" height="89" fill="#102e46" rx="18"/>
+<rect x="0" y="62" width="1160" height="27" fill="#102e46" rx="0"/>
+<text x="40" y="56" font-size="29" font-weight="700" fill="white" text-anchor="start">交互评测与冻结回放，共用一套七维评测器</text>
+<text x="1119" y="55" font-size="19" font-weight="700" fill="#9bead6" text-anchor="end">01   /   平台架构</text>
+<rect x="28" y="98" width="544" height="151" fill="#e7f6f2" rx="15"/>
+<rect x="588" y="98" width="544" height="151" fill="#eaf2fc" rx="15"/>
+<path d="M5 4 L21 13 L5 22 Z" transform="translate(38 109)" fill="none" stroke="#006b5d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="76" y="131" font-size="24" font-weight="700" fill="#006b5d" text-anchor="start">交互评测</text>
+<text x="561" y="130" font-size="19" font-weight="500" fill="#446078" text-anchor="end">工作台或命令行  ·  10 个场景</text>
+<path d="M3 6 C3 0,23 0,23 6 C23 12,3 12,3 6 M3 6 V20 C3 26,23 26,23 20 V6 M3 13 C3 19,23 19,23 13" transform="translate(598 109)" fill="none" stroke="#225b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="636" y="131" font-size="24" font-weight="700" fill="#225b9a" text-anchor="start">冻结回放</text>
+<text x="1121" y="130" font-size="19" font-weight="500" fill="#446078" text-anchor="end">命令行  ·  200 条合成样本</text>
+<rect x="38" y="150" width="237" height="88" fill="#ffffff" rx="12"/>
+<text x="156.5" y="190.0" font-size="22" font-weight="700" fill="#006b5d" text-anchor="middle">Agent 执行器</text>
+<text x="156.5" y="218.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">真实模型或预设响应</text>
+<rect x="325" y="150" width="237" height="88" fill="#ffffff" rx="12"/>
+<text x="443.5" y="190.0" font-size="22" font-weight="700" fill="#006b5d" text-anchor="middle">Mock 工具环境</text>
+<text x="443.5" y="218.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">检索、查商品、加购</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M282 194 H318" /><path transform="translate(318 194)" d="M-10 -6 L0 0 L-10 6"/></g>
+<path d="M292 188 L282 194 L292 200" stroke="#608098" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<rect x="598" y="150" width="237" height="88" fill="#ffffff" rx="12"/>
+<text x="716.5" y="190.0" font-size="22" font-weight="700" fill="#225b9a" text-anchor="middle">冻结数据集</text>
+<text x="716.5" y="218.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">已保存的对话与轨迹</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M842 194 H878" /><path transform="translate(878 194)" d="M-10 -6 L0 0 L-10 6"/></g>
+<rect x="885" y="150" width="237" height="88" fill="#ffffff" rx="12"/>
+<text x="1003.5" y="190.0" font-size="22" font-weight="700" fill="#225b9a" text-anchor="middle">回放适配器</text>
+<text x="1003.5" y="218.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">还原记录，不调用模型</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M300 249 V268" /><path transform="translate(300 268)" d="M-6 -10 L0 0 L6 -10"/></g>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M860 249 V268" /><path transform="translate(860 268)" d="M-6 -10 L0 0 L6 -10"/></g>
+<rect x="38" y="270" width="1084" height="62" fill="#102e46" rx="12"/>
+<text x="66" y="310" font-size="23" font-weight="700" fill="#ffffff" text-anchor="start">统一运行记录</text>
+<path d="M260 284 V318" stroke="#5a8197" stroke-width="2"/>
+<text x="694" y="309" font-size="21" font-weight="500" fill="#e2f1f8" text-anchor="middle">多轮对话　 ·　 检索结果　 ·　 工具调用　 ·　 业务状态快照　 ·　 模型用量</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M580 333 V360" /><path transform="translate(580 360)" d="M-6 -10 L0 0 L6 -10"/></g>
+<rect x="38" y="362" width="1084" height="148" fill="#ffffff" rx="12"/>
+<path d="M13 2 L23 6 V12 Q23 19 13 24 Q3 19 3 12 V6 Z M8 12 L12 16 L18 9" transform="translate(65 392)" fill="none" stroke="#102e46" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="102" y="414" font-size="24" font-weight="700" fill="#102e46" text-anchor="start">七维评测器</text>
+<text x="277" y="414" font-size="22" font-weight="700" fill="#006b5d" text-anchor="start">代码断言</text>
+<text x="380" y="414" font-size="20" font-weight="400" fill="#446078" text-anchor="start">核对工具参数和状态变化</text>
+<text x="651" y="414" font-size="22" font-weight="700" fill="#624196" text-anchor="start">LLM 裁判（可选）</text>
+<text x="854" y="414" font-size="20" font-weight="400" fill="#446078" text-anchor="start">判断答复是否有证据支持</text>
+<path d="M65 439 H1095" stroke="#d9e6ee" stroke-width="2"/>
+<text x="106.0" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">最终结果</text>
+<path d="M171.83333333333331 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="241.66666666666666" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">RAG 检索</text>
+<path d="M311.5 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="377.3333333333333" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">证据使用</text>
+<path d="M443.1666666666667 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="523.0" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">Agent 过程</text>
+<path d="M602.8333333333333 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="709.6666666666666" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">稳定性与异常处理</text>
+<path d="M816.4999999999999 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="892.3333333333333" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">成本与效率</text>
+<path d="M968.1666666666665 461 v24" stroke="#bed2df" stroke-width="2"/>
+<text x="1044.0" y="481" font-size="20" font-weight="600" fill="#102e46" text-anchor="middle">安全与权限</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M300 512 V542" /><path transform="translate(300 542)" d="M-6 -10 L0 0 L6 -10"/></g>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M860 512 V542" /><path transform="translate(860 542)" d="M-6 -10 L0 0 L6 -10"/></g>
+<rect x="38" y="544" width="524" height="78" fill="#d7f4eb" rx="12"/>
+<path d="M5 2 H16 L22 8 V24 H5 Z M16 2 V8 H22 M9 13 H18 M9 18 H15" transform="translate(61 569)" fill="none" stroke="#006b5d" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="106" y="577" font-size="23" font-weight="700" fill="#006b5d" text-anchor="start">Agent 评测报告</text>
+<text x="106" y="606" font-size="19" font-weight="500" fill="#446078" text-anchor="start">逐项查看判定、工具轨迹和执行证据</text>
+<rect x="598" y="544" width="524" height="78" fill="#dfedff" rx="12"/>
+<path d="M3 6 L6 9 L11 3 M15 6 H24 M3 18 L6 21 L11 15 M15 18 H24" transform="translate(621 569)" fill="none" stroke="#225b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="666" y="577" font-size="23" font-weight="700" fill="#225b9a" text-anchor="start">评测器回归报告</text>
+<text x="666" y="606" font-size="19" font-weight="500" fill="#446078" text-anchor="start">对照 679 项预期断言，定位判定差异</text>
+</g></svg>

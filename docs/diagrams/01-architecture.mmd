@@ -1,0 +1,23 @@
+flowchart TB
+    subgraph interactive["交互评测 · 工作台或命令行"]
+        direction LR
+        A["Agent 执行器 · 真实模型或预设响应"]:::work <-->|调用工具并接收结果| B["Mock 工具环境 · 检索、查商品与加购"]:::work
+    end
+    subgraph replay["冻结回放 · 命令行"]
+        direction LR
+        C[("200 条冻结合成样本")]:::data --> D["回放适配器 · 还原已有记录"]:::data
+    end
+    interactive -->|执行 10 个场景中的用例| R["统一运行记录 · 对话、检索、工具调用、业务状态快照与模型用量"]:::plan
+    replay -->|不调用模型| R
+    R --> E["代码断言 · 核对工具参数和状态变化"]:::work
+    R --> F["可选的 LLM 裁判结果 · 答复是否有证据支持"]:::human
+    E --> G["七维评测器 · 结果、检索、证据、过程、稳定性、成本与安全"]:::plan
+    F --> G
+    G -->|交互评测| H["Agent 评测报告 · 逐项判定与执行证据"]:::work
+    G -->|冻结回放| I["评测器回归报告 · 对照 679 项预期断言"]:::data
+    classDef plan fill:#18364B,stroke:#18364B,color:#FFFFFF,stroke-width:1.6px
+    classDef work fill:#E6F5EE,stroke:#31906F,color:#124832,stroke-width:1.4px
+    classDef data fill:#EAF2FC,stroke:#5B84BB,color:#1D4369,stroke-width:1.4px
+    classDef gate fill:#FFF4DC,stroke:#C78C2F,color:#714A12,stroke-width:1.4px
+    classDef human fill:#F2ECFC,stroke:#8667BA,color:#523785,stroke-width:1.4px
+    linkStyle default stroke:#688499,stroke-width:1.5px

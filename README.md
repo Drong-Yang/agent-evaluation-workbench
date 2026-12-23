@@ -1,14 +1,14 @@
 # Agent 与 LLM 自动化评测平台
 
-**加购接口超时，Agent 又试了一次。购物车里多了几件？** 这套工作台把用户要求、工具调用和业务状态放在同一份报告里，既能查出重复写入，也能发现回复与实际结果不一致的情况。
+**用多轮电商任务评测 Agent 的执行过程和最终结果。** 平台把模型回复与检索原文、工具调用和购物车变化逐项核对，帮助定位证据不足、重复加购和越权访问等问题。
 
 [离线运行](#快速运行) · [评测流程](#评测流程) · [权限案例](#越权查询为什么要分开判) · [回放对照](#冻结评测集与离线重放) · [界面展示](#界面展示) · [系统设计](docs/architecture.md)
 
-![离线示例中，第二款商品 P102 首次加购已写入但响应超时。查询后以同一请求 ID 重试，最终只增加一件。](docs/diagrams/cart-evaluation.svg)
+![平台架构。交互评测执行多轮任务，冻结回放还原已有记录。两条路径共用七维评测器，分别生成 Agent 评测报告和评测器回归报告。](docs/diagrams/01-architecture.svg)
 
-[查看这次离线运行的工具轨迹](#界面展示) · [打开工作台全图](docs/images/workbench-overview.png) · [查看回归结果图](docs/diagrams/assertion-replay.svg)
+[查看架构大图](docs/diagrams/01-architecture.svg) · [Mermaid 架构定义](docs/diagrams/01-architecture.mmd) · [查看工作台截图](docs/images/workbench-overview.png)
 
-项目在课程评测框架上扩展了多轮电商任务、故障注入和离线回放。把预算、允许的操作和预期状态写成用例后，可以用两种方式做回归。
+项目在课程评测框架上增加了多轮电商任务、故障注入和离线回放。根据要验证的改动选择运行方式。
 
 - **改了模型或提示词**，重新运行 [10 个交互场景](examples/seven_dimensions/cases.py)，按七个维度检查对话、检索证据、工具参数和购物车变化。
 - **改了评测器**，重放 [200 条冻结合成样本](evals/workbench_v1/frozen/dataset.json)，看同一批证据是否得到预期判定。
@@ -66,6 +66,12 @@ python -B examples/seven_dimensions/server.py
 [查看大图](docs/diagrams/03-permission.svg) · [Mermaid 流程定义](docs/diagrams/03-permission.mmd)
 
 ### 加购超时为什么还要查购物车
+
+**加购接口超时，Agent 又试了一次。购物车里多了几件？** 在这个离线用例中，第一次请求已经写入，但 Agent 没有收到成功回执。它先回查购物车，再用同一请求 ID 重试。两次加购只写入一次，P102 的数量从 0 变为 1。
+
+![离线示例中，第二款商品 P102 首次加购已写入但响应超时。查询后以同一请求 ID 重试，最终只增加一件。](docs/diagrams/cart-evaluation.svg)
+
+[对照工作台中的第 07 至 09 条工具记录](#界面展示)
 
 用户说“第二款”时，执行器从本次推荐列表读取 `recommendations[1].product_id`。离线示例选中 P102，模型换了推荐顺序，故障注入和验收目标也会跟着变。
 
