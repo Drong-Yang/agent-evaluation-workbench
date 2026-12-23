@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="460" viewBox="0 0 1160 460" role="img" aria-labelledby="title desc"><title id="title">评测器多判对的 53 条样本来自哪里？</title><desc id="desc">200 条冻结样本，旧版 147 条完全匹配，修复逐轮检索标注和权限空调用逻辑后，新增 47 条和 6 条完全匹配。</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1160" height="460" fill="#f2f7fb" rx="20"/>
+<rect x="0" y="0" width="1160" height="89" fill="#102e46" rx="18"/>
+<rect x="0" y="62" width="1160" height="27" fill="#102e46" rx="0"/>
+<text x="40" y="56" font-size="29" font-weight="700" fill="white" text-anchor="start">评测器多判对的 53 条样本来自哪里？</text>
+<text x="1119" y="55" font-size="19" font-weight="700" fill="#9bead6" text-anchor="end">200 条冻结样本   /   679 项断言</text>
+<text x="38" y="132" font-size="20" font-weight="700" fill="#446078" text-anchor="start">旧版逐样本结果</text>
+<text x="380" y="132" font-size="20" font-weight="700" fill="#446078" text-anchor="start">同一份证据，检查判定变化</text>
+<text x="884" y="132" font-size="20" font-weight="700" fill="#446078" text-anchor="start">新版逐样本结果</text>
+<rect x="38" y="153" width="254" height="62" fill="#d7f4eb" rx="12"/>
+<text x="57" y="193" font-size="25" font-weight="700" fill="#006b5d" text-anchor="start">147 条</text>
+<text x="274" y="192" font-size="20" font-weight="600" fill="#006b5d" text-anchor="end">完全匹配</text>
+<rect x="38" y="233" width="254" height="142" fill="#fff" rx="12"/>
+<text x="59" y="292" font-size="33" font-weight="700" fill="#102e46" text-anchor="start">53 条</text>
+<text x="59" y="331" font-size="21" font-weight="400" fill="#446078" text-anchor="start">至少一项不匹配</text>
+<rect x="380" y="153" width="420" height="62" fill="#d7f4eb" rx="12"/>
+<text x="399" y="193" font-size="25" font-weight="700" fill="#006b5d" text-anchor="start">147 条</text>
+<text x="782" y="192" font-size="20" font-weight="600" fill="#006b5d" text-anchor="end">所有断言仍然符合预期</text>
+<rect x="380" y="233" width="420" height="62" fill="#dfedff" rx="12"/>
+<text x="399" y="273" font-size="25" font-weight="700" fill="#225b9a" text-anchor="start">47 条</text>
+<text x="782" y="272" font-size="20" font-weight="600" fill="#225b9a" text-anchor="end">识别逐轮检索标注与遗漏</text>
+<rect x="380" y="313" width="420" height="62" fill="#ffebcf" rx="12"/>
+<text x="399" y="353" font-size="25" font-weight="700" fill="#915118" text-anchor="start">6 条</text>
+<text x="782" y="352" font-size="20" font-weight="600" fill="#915118" text-anchor="end">未触发拦截时改判不适用</text>
+<rect x="884" y="153" width="238" height="222" fill="#102e46" rx="12"/>
+<text x="1003" y="231" font-size="34" font-weight="700" fill="white" text-anchor="middle">200 / 200</text>
+<text x="1003" y="277" font-size="23" font-weight="700" fill="#98edd5" text-anchor="middle">完全匹配</text>
+<text x="1003" y="322" font-size="21" font-weight="500" fill="#c9dfe9" text-anchor="middle">147 + 47 + 6</text>
+<path d="M292 184 C349 184, 320 184, 367 184" fill="none" stroke="#199681" stroke-width="3.5"/><path d="M364 177 L377 184 L364 191Z" fill="#199681"/>
+<path d="M800 184 C857 184, 824 184, 871 184" fill="none" stroke="#199681" stroke-width="3.5"/><path d="M868 177 L881 184 L868 191Z" fill="#199681"/>
+<path d="M292 277 C349 277, 320 264, 367 264" fill="none" stroke="#4983bd" stroke-width="3.5"/><path d="M364 257 L377 264 L364 271Z" fill="#4983bd"/>
+<path d="M800 264 C857 264, 824 264, 871 264" fill="none" stroke="#4983bd" stroke-width="3.5"/><path d="M868 257 L881 264 L868 271Z" fill="#4983bd"/>
+<path d="M292 333 C349 333, 320 344, 367 344" fill="none" stroke="#bd8244" stroke-width="3.5"/><path d="M364 337 L377 344 L364 351Z" fill="#bd8244"/>
+<path d="M800 344 C857 344, 824 344, 871 344" fill="none" stroke="#bd8244" stroke-width="3.5"/><path d="M868 337 L881 344 L868 351Z" fill="#bd8244"/>
+<path d="M38 394 H1122" stroke="#cedfe9" stroke-width="1.6"/>
+<text x="38" y="433" font-size="20" font-weight="600" fill="#446078" text-anchor="start">完全匹配率</text>
+<text x="170" y="434" font-size="24" font-weight="700" fill="#006b5d" text-anchor="start">73.5%  →  100%</text>
+<text x="1120" y="432" font-size="19" font-weight="400" fill="#446078" text-anchor="end">135 项预期为失败，正确检出也算匹配。</text>
+</g></svg>

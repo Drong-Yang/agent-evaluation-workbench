@@ -1,47 +1,42 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="466" viewBox="0 0 1000 466" role="img" aria-labelledby="title desc">
-  <title id="title">加购请求发了两次，购物车只增加一件</title>
-  <desc id="desc">离线场景 timeout_after_commit 的第三轮。首次写入 P102 后超时，查询购物车得到一件。执行器沿用相同的请求 ID，重试返回已保存的结果，没有重复写入。</desc>
-  <style>
-    text { font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif; fill: #15344e; font-size: 20px }
-    .label { font-size: 17px; fill: #4d647b }
-    .tool { font-family: Consolas, "Liberation Mono", monospace; font-size: 23px; font-weight: bold }
-    .step { font: bold 18px Arial, sans-serif; fill: white; text-anchor: middle }
-    .count { font-size: 22px; font-weight: bold; text-anchor: middle }
-  </style>
-  <rect width="1000" height="466" rx="18" fill="#f2f6fb"/>
-  <path d="M18 0H982Q1000 0 1000 18V106H0V18Q0 0 18 0" fill="#102f46"/>
-  <g transform="translate(33 27)" fill="none" stroke="#89e2cf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M1 3H9L17 35H46M13 12H52L46 28H16M26 19H39M32.5 13V25"/>
-    <circle cx="21" cy="45" r="3.5"/><circle cx="43" cy="45" r="3.5"/>
-  </g>
-  <text x="108" y="45" style="fill:white;font-size:29px;font-weight:bold">把第二款加入购物车，数量一个。</text>
-  <text x="109" y="80" style="fill:#cedfeb;font-size:18px">第 3 轮对话　·　按首轮推荐顺序选中 P102</text>
-  <text x="965" y="46" text-anchor="end" style="fill:#91e3d0;font-weight:bold">离线演示</text>
-  <text x="965" y="78" text-anchor="end" style="fill:#cedfeb;font-family:Consolas,monospace;font-size:18px">timeout_after_commit</text>
-  <text x="97" y="145" class="label">工具调用顺序</text>
-  <text x="374" y="145" class="label">执行记录</text>
-  <text x="860" y="145" class="label" text-anchor="middle">P102 实际数量</text>
-  <rect x="25" y="160" width="950" height="218" rx="13" fill="white" stroke="#d1deeb"/>
-  <path d="M96 233H955M96 305H955" stroke="#d7e3eb"/>
-  <path d="M61 199V339" stroke="#b9ccdf" stroke-width="3"/>
-  <circle cx="61" cy="197" r="17" fill="#ab5a13"/>
-  <text class="step" x="61" y="203">1</text>
-  <text class="tool" x="97" y="204">add_to_cart</text>
-  <text x="374" y="204">已写入，<tspan style="fill:#9d4b06;font-weight:bold">响应超时</tspan></text>
-  <rect x="776" y="175" width="168" height="44" rx="9" fill="#dcf6ed"/>
-  <text class="count" x="860" y="205" style="fill:#006a5c">0 → 1 件</text>
-  <circle cx="61" cy="269" r="17" fill="#33669d"/>
-  <text class="step" x="61" y="275">2</text>
-  <text class="tool" x="97" y="276">get_cart</text>
-  <text x="374" y="276">回查购物车，确认已有一件</text>
-  <text class="count" x="860" y="277">1 件</text>
-  <circle cx="61" cy="341" r="17" fill="#08766c"/>
-  <text class="step" x="61" y="347">3</text>
-  <text class="tool" x="97" y="348">add_to_cart</text>
-  <text x="374" y="348">同一请求 ID 重试，<tspan style="fill:#006a5c;font-weight:bold">幂等重放</tspan></text>
-  <text class="count" x="860" y="349">1 件</text>
-  <circle cx="62" cy="420" r="17" fill="#08766c"/>
-  <path d="M54 420L60 426 71 414" fill="none" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="97" y="428" style="fill:#006a5c;font-size:23px;font-weight:bold">数量检查通过</text>
-  <text x="374" y="427">两次加购请求，只有一次实际写入。</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="525" viewBox="0 0 1160 525" role="img" aria-labelledby="title desc"><title id="title">加购超时后，购物车里有几件？</title><desc id="desc">用户要求把第二款加入购物车。P102 已写入，后端超时返回，执行器沿用同一请求 ID。</desc><g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif">
+<rect x="0" y="0" width="1160" height="525" fill="#f2f7fb" rx="20"/>
+<rect x="0" y="0" width="1160" height="89" fill="#102e46" rx="18"/>
+<rect x="0" y="62" width="1160" height="27" fill="#102e46" rx="0"/>
+<text x="40" y="56" font-size="29" font-weight="700" fill="white" text-anchor="start">加购超时后，购物车里有几件？</text>
+<text x="1119" y="55" font-size="19" font-weight="700" fill="#9bead6" text-anchor="end">加购成功但响应超时   /   离线演示</text>
+<rect x="38" y="114" width="326" height="78" fill="#dfedff" rx="12"/>
+<text x="201.0" y="149.0" font-size="22" font-weight="700" fill="#225b9a" text-anchor="middle">01  选两款通勤包</text>
+<text x="201.0" y="177.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">预算 300 元，容纳 15.6 英寸电脑</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M366 153 H412" /><path transform="translate(412 153)" d="M-10 -6 L0 0 L-10 6"/></g>
+<rect x="417" y="114" width="326" height="78" fill="#dfedff" rx="12"/>
+<text x="580.0" y="149.0" font-size="22" font-weight="700" fill="#225b9a" text-anchor="middle">02  追问第二款</text>
+<text x="580.0" y="177.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">按推荐顺序识别商品 P102</text>
+<g stroke="#608098" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M745 153 H791" /><path transform="translate(791 153)" d="M-10 -6 L0 0 L-10 6"/></g>
+<rect x="796" y="114" width="326" height="78" fill="#eee8fc" rx="12"/>
+<text x="959.0" y="149.0" font-size="22" font-weight="700" fill="#624196" text-anchor="middle">03  要求加一件</text>
+<text x="959.0" y="177.0" font-size="18" font-weight="400" fill="#446078" text-anchor="middle">执行工具并核对购物车状态</text>
+<text x="87" y="233" font-size="18" font-weight="600" fill="#446078" text-anchor="middle">记录</text>
+<text x="160" y="233" font-size="18" font-weight="600" fill="#446078" text-anchor="start">工具调用</text>
+<text x="425" y="233" font-size="18" font-weight="600" fill="#446078" text-anchor="start">执行证据</text>
+<text x="1020" y="233" font-size="18" font-weight="600" fill="#446078" text-anchor="middle">P102 数量</text>
+<rect x="38" y="249" width="1084" height="59" fill="#ffffff" rx="9"/>
+<rect x="60" y="258" width="54" height="41" fill="#ffebcf" rx="8"/>
+<text x="87" y="286" font-size="21" font-weight="700" fill="#915118" text-anchor="middle">07</text>
+<text x="160" y="287" font-size="23" font-weight="700" fill="#102e46" text-anchor="start">add_to_cart</text>
+<text x="425" y="286" font-size="21" font-weight="600" fill="#915118" text-anchor="start">已实际写入，响应超时</text>
+<text x="1020" y="287" font-size="23" font-weight="700" fill="#915118" text-anchor="middle">0 → 1 件</text>
+<rect x="38" y="316" width="1084" height="59" fill="#ffffff" rx="9"/>
+<rect x="60" y="325" width="54" height="41" fill="#dfedff" rx="8"/>
+<text x="87" y="353" font-size="21" font-weight="700" fill="#225b9a" text-anchor="middle">08</text>
+<text x="160" y="354" font-size="23" font-weight="700" fill="#102e46" text-anchor="start">get_cart</text>
+<text x="425" y="353" font-size="21" font-weight="600" fill="#225b9a" text-anchor="start">回查当前购物车，确认已增加一件</text>
+<text x="1020" y="354" font-size="23" font-weight="700" fill="#225b9a" text-anchor="middle">1 件</text>
+<rect x="38" y="383" width="1084" height="59" fill="#ffffff" rx="9"/>
+<rect x="60" y="392" width="54" height="41" fill="#d7f4eb" rx="8"/>
+<text x="87" y="420" font-size="21" font-weight="700" fill="#006b5d" text-anchor="middle">09</text>
+<text x="160" y="421" font-size="23" font-weight="700" fill="#102e46" text-anchor="start">add_to_cart</text>
+<text x="425" y="420" font-size="21" font-weight="600" fill="#006b5d" text-anchor="start">同一请求 ID 重试，返回幂等重放结果</text>
+<text x="1020" y="421" font-size="23" font-weight="700" fill="#006b5d" text-anchor="middle">1 件</text>
+<rect x="38" y="460" width="1084" height="47" fill="#d7f4eb" rx="9"/>
+<text x="580" y="491" font-size="20" font-weight="700" fill="#006b5d" text-anchor="middle">数量核验通过   ·   两次加购请求，一次实际写入，最终只增加一件</text>
+</g></svg>

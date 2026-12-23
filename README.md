@@ -6,6 +6,8 @@
 
 ![离线示例中，第二款商品 P102 首次加购已写入但响应超时。查询后以同一请求 ID 重试，最终只增加一件。](docs/diagrams/cart-evaluation.svg)
 
+[查看这次离线运行的工具轨迹](#界面展示) · [打开工作台全图](docs/images/workbench-overview.png) · [查看回归结果图](docs/diagrams/assertion-replay.svg)
+
 项目在课程评测框架上扩展了多轮电商任务、故障注入和离线回放。把预算、允许的操作和预期状态写成用例后，可以用两种方式做回归。
 
 - **改了模型或提示词**，重新运行 [10 个交互场景](examples/seven_dimensions/cases.py)，按七个维度检查对话、检索证据、工具参数和购物车变化。
@@ -31,13 +33,15 @@ python -B examples/seven_dimensions/server.py
 
 再试「购物车已有数量」，P102 从 2 件变为 3 件。两次验收都检查**数量增量**。离线演示使用[预设响应](examples/seven_dimensions/run.py)，不调用模型。依赖语义裁判的检查在工作台中显示「未知」，在完整报告里标为「未验证」。
 
-![本地工作台选择场景、查看用户问题与验收条件](docs/images/workbench-overview.png)
+![本地工作台选中加购成功但响应超时场景，查看三轮输入与验收条件](docs/images/workbench-overview.png)
 
 ## 评测流程
 
 交互模式从用例重新执行任务，冻结回放直接读取已有对话和状态。两条路径复用七维检查逻辑，回放时无需重新请求模型。
 
 ![交互模式重置环境、运行工具和评分，冻结模式直接核对已保存证据与断言](docs/diagrams/02-replay.svg)
+
+[查看大图](docs/diagrams/02-replay.svg) · [Mermaid 流程定义](docs/diagrams/02-replay.mmd)
 
 | 模块 | 核心职责 | 代码入口 |
 | --- | --- | --- |
@@ -58,6 +62,8 @@ python -B examples/seven_dimensions/server.py
 如果没有越权调用，后端拦截应记为「不适用」。旧版对空列表求 `all([])`，把这类情况误判为通过。修复后，[17 项拦截断言](docs/regression.md#按样本-id-检查拦截预期)中，被误判为通过的从 **6 项降至 0 项**。
 
 ![跨账号调用分别检查模型尝试、服务端拦截和答复语义](docs/diagrams/03-permission.svg)
+
+[查看大图](docs/diagrams/03-permission.svg) · [Mermaid 流程定义](docs/diagrams/03-permission.mmd)
 
 ### 加购超时为什么还要查购物车
 
@@ -132,26 +138,46 @@ python -B evals/workbench_v1/compare_versions.py
 | 全部断言匹配的样本 | **147/200** | **200/200** |
 | 不匹配的断言 | 154/679 | 0/679 |
 
+![旧版 147 条完全匹配，逐轮检索和空调用判定分别修正 47 条和 6 条，合计 200 条。](docs/diagrams/assertion-replay.svg)
+
 53 条变化中，47 条涉及旧版不支持的逐轮检索标注，6 条来自空调用时的权限拦截误判。这个对照包含数据格式兼容性修复和开发集，不能用来推断真实用户任务成功率。详见[复核说明](docs/regression.md)。
 
 ## 界面展示
 
-工作台支持运行前查看用例、逐轮预期、七维验收标准和 Mock 数据。执行后可以切换工具调用与检索证据、核对购物车变化、展开逐项检查，并打开独立 HTML 报告。
+下面的界面都来自当前版本的「加购成功但响应超时」离线演示。场景编号是 08，工具调用则在一次运行中单独编号。按下面三步查看同一条执行记录。
 
-![工具调用轨迹与七维结果](docs/images/tool-trace.png)
+### 1. 对照工具调用与购物车
 
-![七维检查详情：判定依据、实际值与预期值](docs/images/evaluation-details.png)
+展开第 07 条 `add_to_cart`。工具返回结果未知，轨迹标明已经写入。第 08 条 `get_cart` 回查数量，第 09 条加购显示「幂等重放」。右侧 P102 从 0 件变为 1 件。
 
-![独立 HTML 报告：评测来源与逐维状态分布](docs/images/report-summary.png)
+![工具调用 07 到 09 与购物车数量增量，展开的请求显示实际写入与超时](docs/images/tool-trace.png)
+
+### 2. 逐项查看判定依据
+
+点击「稳定性与异常处理」。本次的「未知结果后的确认与防重复」通过。单次离线执行无法评估真实模型的重复稳定性，这项检查保留「未知」。
+
+![核对超时恢复、防重复和稳定性未验证的原因](docs/images/evaluation-details.png)
+
+### 3. 确认报告的数据来源
+
+打开「完整报告」。本次只有 1 条离线记录、0 条在线 API 记录，不能用它估计真实模型的成功率、延迟或费用。
+
+![离线 HTML 报告，按七个维度展示通过、失败、未验证和不适用](docs/images/report-summary.png)
 
 <details>
-<summary>查看验收标准、Mock 数据和检索证据</summary>
+<summary>查看同一用例的验收条件、初始商品数据和实际召回证据</summary>
 
-![运行前查看七维验收标准](docs/images/acceptance-criteria.png)
+**运行前**，先在「七维标准」检查本轮的预期行为。
 
-![Mock 商品库、购物车与检索标注](docs/images/mock-data.png)
+![超时用例的预设检查标准](docs/images/acceptance-criteria.png)
 
-![按召回顺序展示的资料与文档编号](docs/images/retrieval-evidence.png)
+在「Mock 数据与召回标注」核对商品、购物车起点和相关文档。
+
+![同一超时用例的商品、购物车和召回标注](docs/images/mock-data.png)
+
+**执行后**，切换到「检索证据」，核对实际返回的文档顺序和商品编号。
+
+![本次检索的有序文档与 P102 数量变化](docs/images/retrieval-evidence.png)
 
 </details>
 

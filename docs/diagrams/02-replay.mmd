@@ -1,15 +1,16 @@
 flowchart TB
-    A["交互评测 · 10 个场景"]:::plan --> B["重置商品、库存与购物车"]:::work
+    A["交互评测 · 10 个场景检查 Agent 行为"]:::plan --> B["重置商品、库存与购物车"]:::work
     B --> C["模型或固定响应 · 工具执行"]:::work
     C --> D["对话、检索、调用轨迹和状态快照"]:::data
     D --> E["代码断言 · 工具参数与状态"]:::work
     D --> F["可选 LLM 裁判 · 语义与证据"]:::human
     E --> G["七维结果 · JSON 与 HTML"]:::plan
     F --> G
-    H["冻结回放 · 200 条合成样本"]:::plan --> I["读取既有轨迹与快照"]:::data
+    H["冻结回放 · 200 条合成样本"]:::plan --> M["校验清单 · 隔离 72 个场景族"]:::work
+    M --> I["按轮读取既有轨迹、检索标注与状态快照"]:::data
     I --> J["复用七维检查器 · 不调用模型"]:::work
-    J --> K["对照 679 项预期断言"]:::gate
-    K --> L["分集统计 · 保留逐条差异"]:::plan
+    J --> K["对照 679 项断言 · 含 135 项预期失败"]:::gate
+    K --> L["分集统计 · 样本全部断言符合预期才算匹配"]:::plan
     classDef plan fill:#18364B,stroke:#18364B,color:#FFFFFF,stroke-width:1.6px
     classDef work fill:#E6F5EE,stroke:#31906F,color:#124832,stroke-width:1.4px
     classDef data fill:#EAF2FC,stroke:#5B84BB,color:#1D4369,stroke-width:1.4px
